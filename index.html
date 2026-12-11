@@ -1,0 +1,1447 @@
+<!DOCTYPE html>
+<html lang="am" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Axumora — Mobile App, Website & Digital Menu</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.4/build/qrcode.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Noto+Sans+Ethiopic:wght@400;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              dark: '#1E0B36',
+              purple: '#7C3AED',
+              blue: '#7C3AED',
+              light: '#F5F0FF',
+            }
+          },
+          fontFamily: {
+            heading: ['"Plus Jakarta Sans"', '"Noto Sans Ethiopic"', 'sans-serif'],
+            body: ['Inter', '"Noto Sans Ethiopic"', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #F5F0FF;
+      color: #1E0B36;
+      font-family: 'Inter', 'Noto Sans Ethiopic', sans-serif;
+    }
+    h1, h2, h3, h4 {
+      font-family: 'Plus Jakarta Sans', 'Noto Sans Ethiopic', sans-serif;
+    }
+    @media print {
+      body * {
+        visibility: hidden;
+      }
+      #qr-print-card, #qr-print-card * {
+        visibility: visible;
+      }
+      #qr-print-card {
+        position: fixed;
+        left: 50%;
+        top: 50%;
+        transform: translate(-50%, -50%);
+        width: 340px;
+        box-shadow: none !important;
+        border: 2px solid #1E0B36 !important;
+      }
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-brand-purple selection:text-white">
+
+  <!-- Navbar -->
+  <header class="sticky top-0 z-50 bg-[#F5F0FF]/95 backdrop-blur-md border-b border-purple-200">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <a href="#" class="flex items-center gap-2.5 shrink-0">
+        <div class="w-9 h-9 rounded-lg bg-brand-dark flex items-center justify-center text-white font-heading font-extrabold text-lg">
+          A
+        </div>
+        <span class="font-heading font-bold text-xl tracking-tight text-brand-dark">Axumora</span>
+      </a>
+
+      <nav class="hidden lg:flex items-center gap-5 text-sm font-medium text-purple-950/80">
+        <a href="#services" data-i18n="nav_services" class="hover:text-brand-purple transition">አገልግሎቶች</a>
+        <a href="#portfolio" data-i18n="nav_portfolio" class="hover:text-brand-purple transition">የተሰሩ ስራዎች</a>
+        <a href="#pricing" data-i18n="nav_pricing" class="hover:text-brand-purple transition">የዋጋ ጥቅሎች</a>
+        <a href="#menu-demo" data-i18n="nav_demo" class="hover:text-brand-purple transition">ዲጂታል ሜኑ</a>
+        <a href="#testimonials" data-i18n="nav_testimonials" class="hover:text-brand-purple transition">አስተያየቶች</a>
+        <a href="#faq" data-i18n="nav_faq" class="hover:text-brand-purple transition">ጥያቄዎች</a>
+      </nav>
+
+      <!-- Language & Currency Controls -->
+      <div class="flex items-center gap-2">
+        <div class="inline-flex rounded-lg bg-purple-200/70 p-0.5 text-xs font-bold">
+          <button onclick="setCurrency('SAR')" id="curr-SAR" class="px-2.5 py-1 rounded-md bg-brand-dark text-white transition">SAR</button>
+          <button onclick="setCurrency('ETB')" id="curr-ETB" class="px-2.5 py-1 rounded-md text-brand-dark hover:bg-purple-200 transition">ETB</button>
+        </div>
+
+        <div class="inline-flex rounded-lg bg-purple-200/70 p-0.5 text-xs font-bold">
+          <button onclick="setLanguage('am')" id="lang-am" class="px-2.5 py-1 rounded-md bg-brand-purple text-white transition">አማ</button>
+          <button onclick="setLanguage('en')" id="lang-en" class="px-2.5 py-1 rounded-md text-brand-dark hover:bg-purple-200 transition">EN</button>
+        </div>
+
+        <a href="#contact" data-i18n="nav_cta" class="hidden sm:inline-block px-4 py-2 rounded-lg bg-brand-purple text-white text-xs sm:text-sm font-semibold hover:bg-purple-800 transition shadow-sm">
+          ስራ ይዘዙ
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section with Front-View Image -->
+  <section class="pt-12 pb-20 md:pt-20 md:pb-28 px-4 sm:px-6 bg-gradient-to-b from-[#EDE2FF] via-[#F5F0FF] to-[#FAF7FF]">
+    <div class="max-w-6xl mx-auto grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+      <div class="lg:col-span-6 space-y-6">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-purple-100 border border-purple-300 text-brand-purple text-xs font-semibold">
+          <span class="w-2 h-2 rounded-full bg-brand-purple"></span>
+          <span data-i18n="hero_badge">ዘመናዊ፣ ፈጣን እና ከጊዜው ጋር የሚሄድ ቴክኖሎጂ</span>
+        </div>
+        <h1 data-i18n="hero_title" class="text-4xl sm:text-5xl font-extrabold text-brand-dark leading-tight">
+          ለንግድዎ ዘመናዊ <span class="text-brand-purple">አፕ፣ ዌብሳይት</span> እና <span class="text-brand-purple">ዲጂታል ሜኑ</span> እንገነባለን።
+        </h1>
+        <p data-i18n="hero_desc" class="text-base sm:text-lg text-purple-950/75 leading-relaxed">
+          ደንበኞችዎ በስልካቸው በቀላሉ እንዲያገኙዎት፣ ሜኑዎን በQR ኮድ እንዲመለከቱ እና ስራዎን በፍጥነት እንዲያሳድጉ አስተማማኝ ዲጂታል መፍትሄዎችን እናቀርባለን።
+        </p>
+        <div class="flex flex-wrap gap-4 pt-2">
+          <a href="#contact" data-i18n="hero_btn_start" class="px-6 py-3.5 rounded-xl bg-brand-purple text-white font-semibold hover:bg-purple-800 transition shadow-md">
+            ፕሮጀክት ይጀምሩ
+          </a>
+          <a href="#portfolio" data-i18n="hero_btn_portfolio" class="px-6 py-3.5 rounded-xl bg-white border border-purple-300 text-brand-dark font-semibold hover:border-brand-purple transition">
+            የተሰሩ ስራዎችን ይመልከቱ
+          </a>
+        </div>
+      </div>
+
+      <!-- Front-View Hero Image Container -->
+      <div class="lg:col-span-6">
+        <div class="relative rounded-2xl overflow-hidden shadow-2xl border border-purple-200 bg-brand-dark">
+          <img 
+            src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1200&q=85" 
+            alt="Axumora Web, App & Digital Menu Development" 
+            class="w-full h-[360px] sm:h-[430px] object-cover object-center"
+          />
+          <div class="bg-brand-dark/95 text-white px-5 py-4 flex flex-wrap items-center justify-between gap-3 border-t border-purple-900">
+            <div class="flex items-center gap-3">
+              <span class="w-2.5 h-2.5 rounded-full bg-purple-400"></span>
+              <span data-i18n="hero_img_caption" class="text-xs sm:text-sm font-medium text-purple-100">
+                የሞባይል አፕ • ዘመናዊ ዌብሳይት • QR ዲጂታል ሜኑ
+              </span>
+            </div>
+            <span class="text-xs font-bold text-purple-300">Axumora</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services Section -->
+  <section id="services" class="py-20 bg-[#FAF7FF] border-y border-purple-200 px-4 sm:px-6">
+    <div class="max-w-6xl mx-auto">
+      <div class="max-w-2xl mb-14">
+        <h2 data-i18n="srv_title" class="text-3xl sm:text-4xl font-bold text-brand-dark">ዋና አገልግሎቶቻችን</h2>
+        <p data-i18n="srv_subtitle" class="text-purple-950/70 mt-3 text-base">
+          ለንግድዎ ፍላጎት ተስማምተው የተሰሩ ሶስት ዋና ዲጂታል መፍትሄዎች።
+        </p>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-8">
+        <!-- Service 1 -->
+        <div class="rounded-2xl bg-[#F3EAFF] border border-purple-200 hover:border-brand-purple transition overflow-hidden flex flex-col justify-between">
+          <div>
+            <img 
+              src="https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?auto=format&fit=crop&w=800&q=80" 
+              alt="Mobile App Development" 
+              class="w-full h-48 object-cover"
+            />
+            <div class="p-6">
+              <h3 data-i18n="srv1_title" class="text-xl font-bold text-brand-dark mb-3">የሞባይል መተግበሪያ (Mobile App)</h3>
+              <p data-i18n="srv1_desc" class="text-purple-950/75 text-sm leading-relaxed">
+                ለደንበኞችዎ ቀላል እና ፈጣን አገልግሎት የሚሰጥ የስልክ መተግበሪያ (Android እና iOS) እንሰራለን። የትዕዛዝ መቀበያ፣ የክፍያ አማራጮች እና ማሳወቂያዎችን ያካትታል።
+              </p>
+            </div>
+          </div>
+          <ul class="px-6 pb-6 space-y-2 text-sm text-brand-dark border-t border-purple-200/80 pt-4">
+            <li data-i18n="srv1_b1">✓ ለአጠቃቀም ቀላል ዲዛይን</li>
+            <li data-i18n="srv1_b2">✓ ፈጣን ፍጥነት እና አስተማማኝ ደህንነት</li>
+          </ul>
+        </div>
+
+        <!-- Service 2 -->
+        <div class="rounded-2xl bg-[#F3EAFF] border border-purple-200 hover:border-brand-purple transition overflow-hidden flex flex-col justify-between">
+          <div>
+            <img 
+              src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=800&q=80" 
+              alt="Modern Website Design" 
+              class="w-full h-48 object-cover"
+            />
+            <div class="p-6">
+              <h3 data-i18n="srv2_title" class="text-xl font-bold text-brand-dark mb-3">ዘመናዊ ዌብሳይት (Website)</h3>
+              <p data-i18n="srv2_desc" class="text-purple-950/75 text-sm leading-relaxed">
+                ድርጅትዎን በኢንተርኔት ላይ በሙያዊ ደረጃ የሚያስተዋውቅ፣ በስልክም ሆነ በኮምፒውተር በጥራት የሚከፈት ፈጣን ድረ-ገጽ እንገነባለን።
+              </p>
+            </div>
+          </div>
+          <ul class="px-6 pb-6 space-y-2 text-sm text-brand-dark border-t border-purple-200/80 pt-4">
+            <li data-i18n="srv2_b1">✓ በጎግል ፍለጋ (SEO) በቀላሉ የሚገኝ</li>
+            <li data-i18n="srv2_b2">✓ ለሁሉም ስክሪን መጠን የተመቸ</li>
+          </ul>
+        </div>
+
+        <!-- Service 3 -->
+        <div class="rounded-2xl bg-[#F3EAFF] border border-purple-200 hover:border-brand-purple transition overflow-hidden flex flex-col justify-between">
+          <div>
+            <img 
+              src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=800&q=80" 
+              alt="QR Digital Menu" 
+              class="w-full h-48 object-cover"
+            />
+            <div class="p-6">
+              <h3 data-i18n="srv3_title" class="text-xl font-bold text-brand-dark mb-3">ዲጂታል ሜኑ (Digital Menu)</h3>
+              <p data-i18n="srv3_desc" class="text-purple-950/75 text-sm leading-relaxed">
+                ለካፌዎች፣ ሬስቶራንቶች እና ሆቴሎች ደንበኞች በስልካቸው QR ኮድ ስካን በማድረግ ሜኑ የሚያዩበት እና ዋጋ በማንኛውም ሰዓት መቀየር የሚችሉበት ሲስተም።
+              </p>
+            </div>
+          </div>
+          <ul class="px-6 pb-6 space-y-2 text-sm text-brand-dark border-t border-purple-200/80 pt-4">
+            <li data-i18n="srv3_b1">✓ ያለ ወረቀት ህትመት ወጪ ዋጋ ማስተካከል</li>
+            <li data-i18n="srv3_b2">✓ ምስል እና ዝርዝር መግለጫ ያለው ሜኑ</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Portfolio Showcase Section -->
+  <section id="portfolio" class="py-20 bg-[#F3EAFF] px-4 sm:px-6">
+    <div class="max-w-6xl mx-auto">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+        <div>
+          <span data-i18n="port_badge" class="text-xs font-bold uppercase tracking-wider text-brand-purple">የተሰሩ ስራዎች (Portfolio)</span>
+          <h2 data-i18n="port_title" class="text-3xl sm:text-4xl font-bold text-brand-dark mt-2">በAxumora የተሰሩ ፕሮጀክቶች</h2>
+          <p data-i18n="port_subtitle" class="text-purple-950/70 mt-2 text-sm max-w-xl">
+            ለተለያዩ ንግዶች የሰራናቸውን ዘመናዊ የሞባይል አፕሊኬሽኖች፣ ዌብሳይቶች እና QR ዲጂታል ሜኑዎች ይመልከቱ።
+          </p>
+        </div>
+
+        <div class="flex flex-wrap gap-2">
+          <button onclick="filterPortfolio('all', this)" data-i18n="port_filter_all" class="port-filter-btn px-4 py-2 rounded-xl text-xs font-bold bg-brand-dark text-white transition">
+            ሁሉም (All)
+          </button>
+          <button onclick="filterPortfolio('app', this)" data-i18n="port_filter_app" class="port-filter-btn px-4 py-2 rounded-xl text-xs font-bold bg-[#FAF7FF] border border-purple-200 text-brand-dark hover:border-brand-purple transition">
+            ሞባይል አፕ
+          </button>
+          <button onclick="filterPortfolio('web', this)" data-i18n="port_filter_web" class="port-filter-btn px-4 py-2 rounded-xl text-xs font-bold bg-[#FAF7FF] border border-purple-200 text-brand-dark hover:border-brand-purple transition">
+            ዌብሳይት
+          </button>
+          <button onclick="filterPortfolio('menu', this)" data-i18n="port_filter_menu" class="port-filter-btn px-4 py-2 rounded-xl text-xs font-bold bg-[#FAF7FF] border border-purple-200 text-brand-dark hover:border-brand-purple transition">
+            ዲጂታል ሜኑ
+          </button>
+        </div>
+      </div>
+
+      <div id="portfolio-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-8"></div>
+    </div>
+  </section>
+
+  <!-- Pricing Packages Section (SAR & ETB) -->
+  <section id="pricing" class="py-20 px-4 sm:px-6 bg-[#FAF7FF] border-t border-purple-200">
+    <div class="max-w-6xl mx-auto">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
+        <div>
+          <span data-i18n="price_badge" class="text-xs font-bold uppercase tracking-wider text-brand-purple">ግልጽ የዋጋ ጥቅሎች</span>
+          <h2 data-i18n="price_title" class="text-3xl sm:text-4xl font-bold text-brand-dark mt-2">የአገልግሎት ዋጋ ጥቅሎች</h2>
+          <p data-i18n="price_subtitle" class="text-purple-950/70 mt-2 text-sm">
+            በሳውዲ ሪያል (SAR) ወይም በኢትዮጵያ ብር (ETB) መርጠው ዋጋዎቹን ይመልከቱ።
+          </p>
+        </div>
+
+        <div class="inline-flex items-center gap-2 bg-[#F3EAFF] p-1.5 rounded-xl border border-purple-200 shadow-sm self-start">
+          <button onclick="setCurrency('SAR')" id="pkg-curr-SAR" class="px-4 py-2 rounded-lg text-xs font-bold bg-brand-dark text-white transition">
+            ሳውዲ ሪያል (SAR)
+          </button>
+          <button onclick="setCurrency('ETB')" id="pkg-curr-ETB" class="px-4 py-2 rounded-lg text-xs font-bold text-brand-dark hover:bg-purple-200/70 transition">
+            የኢትዮጵያ ብር (ETB)
+          </button>
+        </div>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-8">
+        <!-- Package 1 -->
+        <div class="bg-[#F3EAFF] rounded-2xl p-8 border border-purple-200 flex flex-col justify-between shadow-sm">
+          <div>
+            <span data-i18n="pkg1_tag" class="px-3 py-1 rounded-full bg-[#FAF7FF] text-brand-dark border border-purple-200 text-xs font-semibold">ለካፌ እና ሬስቶራንት</span>
+            <h3 data-i18n="pkg1_name" class="text-xl font-bold text-brand-dark mt-4">ዲጂታል ሜኑ (QR Menu)</h3>
+            <div class="mt-4 flex items-baseline gap-1.5">
+              <span id="price-pkg1" class="text-3xl font-extrabold text-brand-dark">750 SAR</span>
+              <span data-i18n="price_starting" class="text-xs text-purple-900/60">ጀምሮ</span>
+            </div>
+            <p data-i18n="pkg1_desc" class="text-xs text-purple-950/75 mt-3 leading-relaxed">
+              በQR ኮድ የሚሰራ ዘመናዊ ሜኑ፣ ቀጥታ የዋትስአፕ ትዕዛዝ እና ቀላል የዋጋ ማስተካከያ።
+            </p>
+            <ul class="mt-6 space-y-2.5 text-sm text-brand-dark border-t border-purple-200 pt-5">
+              <li data-i18n="pkg1_f1">✓ የጠረጴዛ QR ኮድ ዲዛይን</li>
+              <li data-i18n="pkg1_f2">✓ በአማርኛ፣ እንግሊዝኛ እና አረብኛ</li>
+              <li data-i18n="pkg1_f3">✓ ቀጥታ ወደ ዋትስአፕ ትዕዛዝ መላኪያ</li>
+            </ul>
+          </div>
+          <button onclick="selectPackage('pkg1')" data-i18n="pkg_btn" class="mt-8 w-full py-3 rounded-xl border border-brand-dark text-brand-dark font-semibold text-sm hover:bg-brand-dark hover:text-white transition">
+            ይህን ጥቅል ምረጥ
+          </button>
+        </div>
+
+        <!-- Package 2 -->
+        <div class="bg-brand-dark text-white rounded-2xl p-8 border-2 border-brand-purple flex flex-col justify-between shadow-xl relative">
+          <div class="absolute -top-3.5 right-6 bg-brand-purple text-white text-xs font-bold px-3 py-1 rounded-full">
+            ተመራጭ (Popular)
+          </div>
+          <div>
+            <span data-i18n="pkg2_tag" class="px-3 py-1 rounded-full bg-[#2E1252] text-purple-200 text-xs font-semibold">ለማንኛውም ንግድ</span>
+            <h3 data-i18n="pkg2_name" class="text-xl font-bold mt-4">ዘመናዊ ዌብሳይት (Website)</h3>
+            <div class="mt-4 flex items-baseline gap-1.5">
+              <span id="price-pkg2" class="text-3xl font-extrabold text-white">1,500 SAR</span>
+              <span data-i18n="price_starting" class="text-xs text-purple-200/70">ጀምሮ</span>
+            </div>
+            <p data-i18n="pkg2_desc" class="text-xs text-purple-100/80 mt-3 leading-relaxed">
+              ሙሉ የንግድ ድረ-ገጽ፣ በስልክ እና በኮምፒውተር የሚስተካከል ዲዛይን እና ቀጥታ መገናኛ።
+            </p>
+            <ul class="mt-6 space-y-2.5 text-sm text-purple-100 border-t border-purple-900 pt-5">
+              <li data-i18n="pkg2_f1">✓ ሙሉ Responsive ዲዛይን</li>
+              <li data-i18n="pkg2_f2">✓ የዋትስአፕ እና የክፍያ ማገናኛ</li>
+              <li data-i18n="pkg2_f3">✓ ፈጣን ፍጥነት እና SEO ማስተካከያ</li>
+            </ul>
+          </div>
+          <button onclick="selectPackage('pkg2')" data-i18n="pkg_btn" class="mt-8 w-full py-3 rounded-xl bg-brand-purple text-white font-semibold text-sm hover:bg-purple-600 transition">
+            ይህን ጥቅል ምረጥ
+          </button>
+        </div>
+
+        <!-- Package 3 -->
+        <div class="bg-[#F3EAFF] rounded-2xl p-8 border border-purple-200 flex flex-col justify-between shadow-sm">
+          <div>
+            <span data-i18n="pkg3_tag" class="px-3 py-1 rounded-full bg-purple-100 text-brand-purple text-xs font-semibold">ሙሉ ሲስተም</span>
+            <h3 data-i18n="pkg3_name" class="text-xl font-bold text-brand-dark mt-4">ሞባይል አፕ (Android & iOS)</h3>
+            <div class="mt-4 flex items-baseline gap-1.5">
+              <span id="price-pkg3" class="text-3xl font-extrabold text-brand-dark">3,500 SAR</span>
+              <span data-i18n="price_starting" class="text-xs text-purple-900/60">ጀምሮ</span>
+            </div>
+            <p data-i18n="pkg3_desc" class="text-xs text-purple-950/75 mt-3 leading-relaxed">
+              ለAndroid እና iOS የሚሰራ መተግበሪያ ከሙሉ አድሚን መቆጣጠሪያ (Admin Dashboard) ጋር።
+            </p>
+            <ul class="mt-6 space-y-2.5 text-sm text-brand-dark border-t border-purple-200 pt-5">
+              <li data-i18n="pkg3_f1">✓ Android እና iOS መተግበሪያ</li>
+              <li data-i18n="pkg3_f2">✓ የትዕዛዝ እና ክፍያ መቆጣጠሪያ</li>
+              <li data-i18n="pkg3_f3">✓ የ3 ወር ነጻ የቴክኒክ ድጋፍ</li>
+            </ul>
+          </div>
+          <button onclick="selectPackage('pkg3')" data-i18n="pkg_btn" class="mt-8 w-full py-3 rounded-xl border border-brand-dark text-brand-dark font-semibold text-sm hover:bg-brand-dark hover:text-white transition">
+            ይህን ጥቅል ምረጥ
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Digital Menu Demo + Live Table QR Generator -->
+  <section id="menu-demo" class="py-20 bg-[#F3EAFF] border-y border-purple-200 px-4 sm:px-6">
+    <div class="max-w-6xl mx-auto">
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <span data-i18n="demo_badge" class="text-xs font-bold uppercase tracking-wider text-brand-purple">ቀጥታ ሙከራ እና የጠረጴዛ QR ኮድ</span>
+        <h2 data-i18n="demo_title" class="text-3xl sm:text-4xl font-bold text-brand-dark mt-2">ዲጂታል ሜኑ እና የጠረጴዛ QR ኮድ ይሞክሩ</h2>
+        <p data-i18n="demo_subtitle" class="text-purple-950/70 mt-3 text-sm">
+          የጠረጴዛ ቁጥር ይቀይሩ፣ ስካን የሚደረግ QR ኮድ ይፍጠሩ፣ ያውርዱ ወይም Print ያድርጉ፤ እንዲሁም የሜኑ ትዕዛዝ ይሞክሩ።
+        </p>
+      </div>
+
+      <!-- Table QR Code Generator Bar -->
+      <div class="max-w-4xl mx-auto bg-[#FAF7FF] rounded-2xl border border-purple-200 p-6 sm:p-8 shadow-md mb-8 grid md:grid-cols-12 gap-6 items-center">
+        <div class="md:col-span-7 space-y-4">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-purple-100 text-brand-purple text-xs font-bold">
+            <span data-i18n="qr_badge">ቀጥታ የጠረጴዛ QR ፈጣሪ</span>
+          </div>
+          <h3 data-i18n="qr_title" class="text-xl font-bold text-brand-dark">የጠረጴዛ ቁጥር በመቀየር QR ኮድ ያመንጩ</h3>
+          <p data-i18n="qr_desc" class="text-xs sm:text-sm text-purple-950/75 leading-relaxed">
+            ለእያንዳንዱ ጠረጴዛ የተለየ ሊንክ የያዘ QR ኮድ ይፍጠሩ። ደንበኞች በስልካቸው ስካን ሲያደርጉ የጠረጴዛውን ቁጥር በቀጥታ ይከፍታል።
+          </p>
+
+          <div class="flex flex-wrap items-center gap-3 pt-1">
+            <label for="table-number-input" data-i18n="qr_table_label" class="text-xs font-bold text-brand-dark">ጠረጴዛ ቁጥር / ስም:</label>
+            <input 
+              type="text" 
+              id="table-number-input" 
+              value="04" 
+              oninput="updateTableQR()" 
+              placeholder="04 / VIP-1"
+              class="w-28 px-3 py-2 rounded-xl border border-purple-300 bg-white text-sm font-bold text-brand-dark focus:outline-none focus:border-brand-purple"
+            />
+            <div class="flex gap-1.5">
+              <button type="button" onclick="setQuickTable('01')" class="px-2.5 py-1.5 rounded-lg bg-purple-100 hover:bg-purple-200 text-xs font-bold text-brand-dark">#01</button>
+              <button type="button" onclick="setQuickTable('04')" class="px-2.5 py-1.5 rounded-lg bg-purple-100 hover:bg-purple-200 text-xs font-bold text-brand-dark">#04</button>
+              <button type="button" onclick="setQuickTable('08')" class="px-2.5 py-1.5 rounded-lg bg-purple-100 hover:bg-purple-200 text-xs font-bold text-brand-dark">#08</button>
+              <button type="button" onclick="setQuickTable('VIP-1')" class="px-2.5 py-1.5 rounded-lg bg-purple-100 hover:bg-purple-200 text-xs font-bold text-brand-dark">VIP-1</button>
+            </div>
+          </div>
+
+          <div class="bg-purple-50 border border-purple-200 rounded-xl px-3.5 py-2.5">
+            <p class="text-[11px] font-semibold text-purple-900/60 mb-0.5" data-i18n="qr_url_label">የQR ኮድ አድራሻ (Target URL):</p>
+            <p id="qr-target-url" class="text-xs font-mono text-brand-purple break-all"></p>
+          </div>
+
+          <div class="flex flex-wrap gap-3 pt-1">
+            <button type="button" onclick="downloadQRCode()" class="px-4 py-2.5 rounded-xl bg-brand-purple hover:bg-purple-800 text-white text-xs sm:text-sm font-semibold transition shadow-sm">
+              <span data-i18n="qr_download_btn">⬇ Download QR (PNG)</span>
+            </button>
+            <button type="button" onclick="printQRCode()" class="px-4 py-2.5 rounded-xl bg-brand-dark hover:bg-[#2E1252] text-white text-xs sm:text-sm font-semibold transition shadow-sm">
+              <span data-i18n="qr_print_btn">🖨 Print Table QR</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Printable QR Card -->
+        <div class="md:col-span-5 flex justify-center">
+          <div id="qr-print-card" class="w-full max-w-[270px] bg-white rounded-2xl border-2 border-purple-200 p-5 text-center shadow-sm">
+            <p class="text-[11px] font-extrabold uppercase tracking-wider text-brand-purple">Axumora Digital Menu</p>
+            <p id="qr-card-table-label" class="text-lg font-extrabold text-brand-dark mt-1">ጠረጴዛ #04</p>
+            <div class="my-3 flex items-center justify-center bg-white p-2 rounded-xl border border-purple-100 min-h-[180px]">
+              <canvas id="qr-canvas" width="176" height="176"></canvas>
+            </div>
+            <p data-i18n="qr_scan_hint" class="text-xs font-medium text-purple-950/70">ሜኑ ለማየት በስልክዎ ስካን ያድርጉ</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive Menu & Cart -->
+      <div class="max-w-4xl mx-auto bg-[#FAF7FF] rounded-2xl border border-purple-200 shadow-lg overflow-hidden grid md:grid-cols-12">
+        <div class="md:col-span-7 p-6 sm:p-8 border-b md:border-b-0 md:border-r border-purple-200">
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+            <div>
+              <h3 class="font-bold text-lg text-brand-dark">Axumora Café Demo</h3>
+              <p id="demo-table-indicator" class="text-xs text-purple-900/65">ጠረጴዛ #04 • QR ዲጂታል ሜኑ</p>
+            </div>
+            <div class="flex gap-2" id="category-tabs">
+              <button onclick="filterMenu('all', this)" data-i18n="cat_all" class="cat-btn px-3 py-1 rounded-lg text-xs font-semibold bg-brand-dark text-white">ሁሉም</button>
+              <button onclick="filterMenu('coffee', this)" data-i18n="cat_coffee" class="cat-btn px-3 py-1 rounded-lg text-xs font-semibold bg-purple-100 text-brand-dark">ቡና</button>
+              <button onclick="filterMenu('food', this)" data-i18n="cat_food" class="cat-btn px-3 py-1 rounded-lg text-xs font-semibold bg-purple-100 text-brand-dark">ምግብ</button>
+            </div>
+          </div>
+
+          <div id="menu-items" class="space-y-3"></div>
+        </div>
+
+        <div class="md:col-span-5 p-6 sm:p-8 bg-[#EDE2FF]/60 flex flex-col justify-between">
+          <div>
+            <h4 data-i18n="cart_title" class="font-bold text-brand-dark text-base mb-4">የደንበኛ ትዕዛዝ (Demo Cart)</h4>
+            <div id="cart-list" class="space-y-3 text-sm text-purple-950/75 min-h-[140px]"></div>
+          </div>
+
+          <div class="border-t border-purple-200 pt-4 mt-6 space-y-4">
+            <div class="flex items-center justify-between font-bold text-brand-dark">
+              <span data-i18n="cart_total_label">ጠቅላላ ድምር</span>
+              <span id="cart-total">0 SAR</span>
+            </div>
+            <button onclick="placeDemoOrder()" data-i18n="cart_order_btn" class="w-full py-3 rounded-xl bg-brand-purple text-white text-sm font-semibold hover:bg-purple-800 transition">
+              ትዕዛዝ ላክ (Demo)
+            </button>
+            <p id="order-feedback" class="text-xs text-emerald-700 font-medium hidden"></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials Section -->
+  <section id="testimonials" class="py-20 bg-[#FAF7FF] px-4 sm:px-6">
+    <div class="max-w-6xl mx-auto">
+      <div class="max-w-2xl mb-14">
+        <span data-i18n="testi_badge" class="text-xs font-bold uppercase tracking-wider text-brand-purple">የደንበኞች አስተያየት</span>
+        <h2 data-i18n="testi_title" class="text-3xl sm:text-4xl font-bold text-brand-dark mt-2">ደንበኞቻችን ምን ይላሉ?</h2>
+        <p data-i18n="testi_subtitle" class="text-purple-950/70 mt-3 text-sm">
+          ዲጂታል ሜኑ፣ ዌብሳይት እና ሞባይል አፕ ያሰሩ የንግድ ባለቤቶች እውነተኛ ልምድ።
+        </p>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-8">
+        <div class="p-7 rounded-2xl bg-[#F3EAFF] border border-purple-200 flex flex-col justify-between shadow-sm">
+          <div>
+            <div class="text-amber-500 text-sm mb-4">★★★★★</div>
+            <p data-i18n="testi1_quote" class="text-brand-dark/90 text-sm leading-relaxed">
+              "የካፌያችንን QR ዲጂታል ሜኑ ካስጀመርን በኋላ የወረቀት ሜኑ ህትመት ወጪ ቀነሰልን። ደንበኞቻችን ዋጋ እና ምስል በቀላሉ እያዩ ያዛሉ፤ እኛም በሰከንዶች ውስጥ ዋጋ እንቀይራለን።"
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-purple-200 flex items-center gap-3">
+            <img 
+              src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=160&q=80" 
+              alt="Dawit Mekonnen" 
+              class="w-11 h-11 rounded-full object-cover"
+            />
+            <div>
+              <p class="font-bold text-sm text-brand-dark">Dawit Mekonnen</p>
+              <p data-i18n="testi1_role" class="text-xs text-purple-900/65">Riyadh Roasters Café — Founder</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="p-7 rounded-2xl bg-[#F3EAFF] border border-purple-200 flex flex-col justify-between shadow-sm">
+          <div>
+            <div class="text-amber-500 text-sm mb-4">★★★★★</div>
+            <p data-i18n="testi2_quote" class="text-brand-dark/90 text-sm leading-relaxed">
+              "Axumora የሰራልን ዌብሳይት በጣም ፈጣን እና ለስልክ የተመቸ ነው። ደንበኞቻችን በቀጥታ ከዌብሳይቱ ወደ ዋትስአፕ እየገቡ የአገልግሎት ጥያቄ ይልካሉ። የአሰራር ሂደቱም ግልጽ ነበር።"
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-purple-200 flex items-center gap-3">
+            <img 
+              src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=160&q=80" 
+              alt="Selamawit Tadesse" 
+              class="w-11 h-11 rounded-full object-cover"
+            />
+            <div>
+              <p class="font-bold text-sm text-brand-dark">Selamawit Tadesse</p>
+              <p data-i18n="testi2_role" class="text-xs text-purple-900/65">Sheba Boutique — Managing Director</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="p-7 rounded-2xl bg-[#F3EAFF] border border-purple-200 flex flex-col justify-between shadow-sm">
+          <div>
+            <div class="text-amber-500 text-sm mb-4">★★★★★</div>
+            <p data-i18n="testi3_quote" class="text-brand-dark/90 text-sm leading-relaxed">
+              "የሞባይል አፕሊኬሽናችን ከተሰራ ጀምሮ ተደጋጋሚ ትዕዛዞቻችን በከፍተኛ ሁኔታ ጨምረዋል። የአድሚን ዳሽቦርዱ ትዕዛዞችን በአንድ ቦታ ለመከታተል በጣም ቀላል አድርጎልናል።"
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-purple-200 flex items-center gap-3">
+            <img 
+              src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=160&q=80" 
+              alt="Yonas Bekele" 
+              class="w-11 h-11 rounded-full object-cover"
+            />
+            <div>
+              <p class="font-bold text-sm text-brand-dark">Yonas Bekele</p>
+              <p data-i18n="testi3_role" class="text-xs text-purple-900/65">SwiftDelivery — Operations Lead</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Payment & Collaboration Terms -->
+  <section id="payment-terms" class="py-20 bg-brand-dark text-white px-4 sm:px-6">
+    <div class="max-w-6xl mx-auto">
+      <div class="max-w-2xl mb-14">
+        <span data-i18n="pay_badge" class="text-xs font-bold uppercase tracking-wider text-purple-300">ግልጽ የስራ እና የክፍያ ሂደት</span>
+        <h2 data-i18n="pay_title" class="text-3xl sm:text-4xl font-bold mt-2">ፕሮጀክት ሲያሰሩ እንዴት እንሰራለን?</h2>
+        <p data-i18n="pay_subtitle" class="text-purple-200/75 mt-3 text-sm">
+          ፍላጎትዎን ከላኩልን በኋላ ስለ ዋጋ እና ስለ ስራው ዝርዝር በቀጥታ በዋትስአፕ ተወያይተን እንስማማለን።
+        </p>
+      </div>
+      <div class="grid md:grid-cols-3 gap-8">
+        <div class="p-6 rounded-2xl bg-[#2B104C] border border-purple-900">
+          <span data-i18n="step1_num" class="text-purple-300 font-heading font-extrabold text-xl">01 • ምክክር እና ዋጋ</span>
+          <h3 data-i18n="step1_title" class="font-bold text-lg mt-3 mb-2">በዋትስአፕ ቀጥታ ውይይት</h3>
+          <p data-i18n="step1_desc" class="text-purple-100/75 text-sm leading-relaxed">
+            ከታች ባለው ቅጽ የሚፈልጉትን አፕ ወይም ዌብሳይት ሲመርጡ በቀጥታ ወደ ዋትስአፕ ይገባል፤ ዝርዝር ፍላጎትዎን ተወያይተን ትክክለኛውን ዋጋ እና ጊዜ እንነግርዎታለን።
+          </p>
+        </div>
+        <div class="p-6 rounded-2xl bg-[#2B104C] border border-purple-900">
+          <span data-i18n="step2_num" class="text-purple-300 font-heading font-extrabold text-xl">02 • 40% ቅድመ-ክፍያ</span>
+          <h3 data-i18n="step2_title" class="font-bold text-lg mt-3 mb-2">ስራ መጀመሪያ (Advance)</h3>
+          <p data-i18n="step2_desc" class="text-purple-100/75 text-sm leading-relaxed">
+            በዋጋው ስንስማማ ስራውን ለመጀመር 40% ቅድመ-ክፍያ በባንክ ወይም በተስማማንበት የክፍያ አማራጭ (SAR ወይም ETB) ይፈጸማል።
+          </p>
+        </div>
+        <div class="p-6 rounded-2xl bg-[#2B104C] border border-purple-900">
+          <span data-i18n="step3_num" class="text-purple-300 font-heading font-extrabold text-xl">03 • 60% ርክክብ ላይ</span>
+          <h3 data-i18n="step3_title" class="font-bold text-lg mt-3 mb-2">ሲጠናቀቅ የሚከፈል</h3>
+          <p data-i18n="step3_desc" class="text-purple-100/75 text-sm leading-relaxed">
+            አፕሊኬሽኑ ወይም ዌብሳይቱ ሙሉ በሙሉ ተሰርቶ ሲፈተሽና ሲረከቡ ቀሪውን 60% ክፍያ ይፈጽማሉ።
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ Section -->
+  <section id="faq" class="py-20 bg-[#F3EAFF] border-b border-purple-200 px-4 sm:px-6">
+    <div class="max-w-4xl mx-auto">
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <span data-i18n="faq_badge" class="text-xs font-bold uppercase tracking-wider text-brand-purple">ተደጋጋሚ ጥያቄዎች (FAQ)</span>
+        <h2 data-i18n="faq_title" class="text-3xl sm:text-4xl font-bold text-brand-dark mt-2">ስለ አሰራራችን የተለመዱ ጥያቄዎች</h2>
+        <p data-i18n="faq_subtitle" class="text-purple-950/70 mt-3 text-sm">
+          ስለ ሞባይል አፕ፣ ዌብሳይት፣ ዲጂታል ሜኑ እና የክፍያ ሂደት መልሶችን ከዚህ ያግኙ።
+        </p>
+      </div>
+
+      <div id="faq-list" class="space-y-4"></div>
+    </div>
+  </section>
+
+  <!-- Project Inquiry & Direct WhatsApp Form -->
+  <section id="contact" class="py-20 px-4 sm:px-6 bg-[#FAF7FF]">
+    <div class="max-w-3xl mx-auto bg-[#F3EAFF] rounded-2xl border border-purple-200 p-8 sm:p-10 shadow-md">
+      <div class="mb-8">
+        <span data-i18n="form_badge" class="inline-block px-3 py-1 rounded-full bg-purple-100 text-brand-purple text-xs font-semibold mb-2">
+          ቀጥታ የዋትስአፕ መገናኛ
+        </span>
+        <h2 data-i18n="form_title" class="text-2xl sm:text-3xl font-bold text-brand-dark">ስለ ፕሮጀክትዎ እና ክፍያ እንወያይ</h2>
+        <p data-i18n="form_subtitle" class="text-purple-950/75 text-sm mt-2">
+          የሚፈልጉትን አገልግሎት፣ ምንዛሬ እና ግምታዊ በጀት ይምረጡ። ቁልፉን ሲጫኑ መረጃዎ ተዘጋጅቶ በቀጥታ ወደ Axumora ዋትስአፕ ይላካል።
+        </p>
+      </div>
+
+      <form id="whatsapp-project-form" onsubmit="sendToWhatsApp(event)" class="space-y-5">
+        <div class="grid sm:grid-cols-2 gap-5">
+          <div>
+            <label data-i18n="lbl_name" class="block text-xs font-semibold text-brand-dark mb-1.5">ስምዎ ወይም የድርጅትዎ ስም *</label>
+            <input type="text" id="client-name" required placeholder="Axumora Café / Abebe" class="w-full px-4 py-2.5 rounded-xl border border-purple-200 bg-white text-sm focus:outline-none focus:border-brand-purple" />
+          </div>
+          <div>
+            <label data-i18n="lbl_phone" class="block text-xs font-semibold text-brand-dark mb-1.5">የእርስዎ ስልክ ቁጥር *</label>
+            <input type="tel" id="client-phone" required placeholder="+966... / 09..." class="w-full px-4 py-2.5 rounded-xl border border-purple-200 bg-white text-sm focus:outline-none focus:border-brand-purple" />
+          </div>
+        </div>
+
+        <div class="grid sm:grid-cols-2 gap-5">
+          <div>
+            <label data-i18n="lbl_service" class="block text-xs font-semibold text-brand-dark mb-1.5">የሚፈልጉት አገልግሎት *</label>
+            <select id="project-type" class="w-full px-4 py-2.5 rounded-xl border border-purple-200 text-sm bg-white focus:outline-none focus:border-brand-purple">
+              <option value="Mobile App (Android & iOS)">Mobile App (Android & iOS)</option>
+              <option value="Business Website">Business Website</option>
+              <option value="QR Digital Menu">QR Digital Menu</option>
+              <option value="Full Package (App + Web + Menu)">Full Package (App + Web + Menu)</option>
+            </select>
+          </div>
+
+          <div>
+            <label data-i18n="lbl_budget" class="block text-xs font-semibold text-brand-dark mb-1.5">ግምታዊ በጀት (Budget Range) *</label>
+            <select id="project-budget" class="w-full px-4 py-2.5 rounded-xl border border-purple-200 text-sm bg-white focus:outline-none focus:border-brand-purple"></select>
+          </div>
+        </div>
+
+        <div>
+          <label data-i18n="lbl_paymethod" class="block text-xs font-semibold text-brand-dark mb-1.5">የሚመርጡት የክፍያ መንገድ</label>
+          <select id="payment-method" class="w-full px-4 py-2.5 rounded-xl border border-purple-200 text-sm bg-white focus:outline-none focus:border-brand-purple"></select>
+        </div>
+
+        <div>
+          <label data-i18n="lbl_details" class="block text-xs font-semibold text-brand-dark mb-1.5">ስለ ፕሮጀክቱ ዝርዝር ሀሳብ</label>
+          <textarea id="project-details" rows="3" placeholder="..." class="w-full px-4 py-2.5 rounded-xl border border-purple-200 bg-white text-sm focus:outline-none focus:border-brand-purple"></textarea>
+        </div>
+
+        <button type="submit" class="w-full py-4 rounded-xl bg-brand-purple text-white font-semibold text-sm hover:bg-purple-800 transition shadow-md flex items-center justify-center gap-2">
+          <span data-i18n="btn_submit">መረጃውን በዋትስአፕ ላክ (+966 53 996 5585)</span>
+        </button>
+      </form>
+    </div>
+  </section>
+
+  <!-- Floating WhatsApp Button -->
+  <a href="https://wa.me/966539965585" target="_blank" aria-label="Chat on WhatsApp" class="fixed bottom-6 right-6 z-50 bg-brand-purple hover:bg-purple-800 text-white px-4 py-3 rounded-full shadow-xl flex items-center gap-2 text-sm font-semibold transition">
+    <span>WhatsApp</span>
+  </a>
+
+  <!-- Footer -->
+  <footer class="border-t border-purple-200 bg-[#F5F0FF] py-8 px-4 sm:px-6 text-center text-xs text-purple-900/70 space-y-1">
+    <p class="font-semibold text-brand-dark">Axumora Digital Solutions</p>
+    <p data-i18n="footer_text">WhatsApp: +966 53 996 5585 • የሞባይል መተግበሪያ፣ ዌብሳይት እና ዲጂታል ሜኑ</p>
+  </footer>
+
+  <script>
+    const AXUMORA_WHATSAPP = '966539965585';
+    let currentLang = 'am';
+    let currentCurrency = 'SAR';
+    let currentFilter = 'all';
+    let currentPortfolioFilter = 'all';
+    let openFaqIndex = 0;
+    let cart = [];
+
+    const translations = {
+      am: {
+        nav_services: 'አገልግሎቶች',
+        nav_portfolio: 'የተሰሩ ስራዎች',
+        nav_pricing: 'የዋጋ ጥቅሎች',
+        nav_demo: 'ዲጂታል ሜኑ',
+        nav_testimonials: 'አስተያየቶች',
+        nav_faq: 'ጥያቄዎች',
+        nav_cta: 'ስራ ይዘዙ',
+        hero_badge: 'ዘመናዊ፣ ፈጣን እና ከጊዜው ጋር የሚሄድ ቴክኖሎጂ',
+        hero_title: 'ለንግድዎ ዘመናዊ <span class="text-brand-purple">አፕ፣ ዌብሳይት</span> እና <span class="text-brand-purple">ዲጂታል ሜኑ</span> እንገነባለን።',
+        hero_desc: 'ደንበኞችዎ በስልካቸው በቀላሉ እንዲያገኙዎት፣ ሜኑዎን በQR ኮድ እንዲመለከቱ እና ስራዎን በፍጥነት እንዲያሳድጉ አስተማማኝ ዲጂታል መፍትሄዎችን እናቀርባለን።',
+        hero_btn_start: 'ፕሮጀክት ይጀምሩ',
+        hero_btn_portfolio: 'የተሰሩ ስራዎችን ይመልከቱ',
+        hero_img_caption: 'የሞባይል አፕ • ዘመናዊ ዌብሳይት • QR ዲጂታል ሜኑ',
+        srv_title: 'ዋና አገልግሎቶቻችን',
+        srv_subtitle: 'ለንግድዎ ፍላጎት ተስማምተው የተሰሩ ሶስት ዋና ዲጂታል መፍትሄዎች።',
+        srv1_title: 'የሞባይል መተግበሪያ (Mobile App)',
+        srv1_desc: 'ለደንበኞችዎ ቀላል እና ፈጣን አገልግሎት የሚሰጥ የስልክ መተግበሪያ (Android እና iOS) እንሰራለን። የትዕዛዝ መቀበያ፣ የክፍያ አማራጮች እና ማሳወቂያዎችን ያካትታል።',
+        srv1_b1: '✓ ለአጠቃቀም ቀላል ዲዛይን',
+        srv1_b2: '✓ ፈጣን ፍጥነት እና አስተማማኝ ደህንነት',
+        srv2_title: 'ዘመናዊ ዌብሳይት (Website)',
+        srv2_desc: 'ድርጅትዎን በኢንተርኔት ላይ በሙያዊ ደረጃ የሚያስተዋውቅ፣ በስልክም ሆነ በኮምፒውተር በጥራት የሚከፈት ፈጣን ድረ-ገጽ እንገነባለን።',
+        srv2_b1: '✓ በጎግል ፍለጋ (SEO) በቀላሉ የሚገኝ',
+        srv2_b2: '✓ ለሁሉም ስክሪን መጠን የተመቸ',
+        srv3_title: 'ዲጂታል ሜኑ (Digital Menu)',
+        srv3_desc: 'ለካፌዎች፣ ሬስቶራንቶች እና ሆቴሎች ደንበኞች በስልካቸው QR ኮድ ስካን በማድረግ ሜኑ የሚያዩበት እና ዋጋ በማንኛውም ሰዓት መቀየር የሚችሉበት ሲስተም።',
+        srv3_b1: '✓ ያለ ወረቀት ህትመት ወጪ ዋጋ ማስተካከል',
+        srv3_b2: '✓ ምስል እና ዝርዝር መግለጫ ያለው ሜኑ',
+        port_badge: 'የተሰሩ ስራዎች (Portfolio)',
+        port_title: 'በAxumora የተሰሩ ፕሮጀክቶች',
+        port_subtitle: 'ለተለያዩ ንግዶች የሰራናቸውን ዘመናዊ የሞባይል አፕሊኬሽኖች፣ ዌብሳይቶች እና QR ዲጂታል ሜኑዎች ይመልከቱ።',
+        port_filter_all: 'ሁሉም (All)',
+        port_filter_app: 'ሞባይል አፕ',
+        port_filter_web: 'ዌብሳይት',
+        port_filter_menu: 'ዲጂታል ሜኑ',
+        port_order_similar: 'ተመሳሳይ አሰራ →',
+        price_badge: 'ግልጽ የዋጋ ጥቅሎች',
+        price_title: 'የአገልግሎት ዋጋ ጥቅሎች',
+        price_subtitle: 'በሳውዲ ሪያል (SAR) ወይም በኢትዮጵያ ብር (ETB) መርጠው ዋጋዎቹን ይመልከቱ።',
+        price_starting: 'ጀምሮ',
+        pkg1_tag: 'ለካፌ እና ሬስቶራንት',
+        pkg1_name: 'ዲጂታል ሜኑ (QR Menu)',
+        pkg1_desc: 'በQR ኮድ የሚሰራ ዘመናዊ ሜኑ፣ ቀጥታ የዋትስአፕ ትዕዛዝ እና ቀላል የዋጋ ማስተካከያ።',
+        pkg1_f1: '✓ የጠረጴዛ QR ኮድ ዲዛይን',
+        pkg1_f2: '✓ በአማርኛ፣ እንግሊዝኛ እና አረብኛ',
+        pkg1_f3: '✓ ቀጥታ ወደ ዋትስአፕ ትዕዛዝ መላኪያ',
+        pkg2_tag: 'ለማንኛውም ንግድ',
+        pkg2_name: 'ዘመናዊ ዌብሳይት (Website)',
+        pkg2_desc: 'ሙሉ የንግድ ድረ-ገጽ፣ በስልክ እና በኮምፒውተር የሚስተካከል ዲዛይን እና ቀጥታ መገናኛ።',
+        pkg2_f1: '✓ ሙሉ Responsive ዲዛይን',
+        pkg2_f2: '✓ የዋትስአፕ እና የክፍያ ማገናኛ',
+        pkg2_f3: '✓ ፈጣን ፍጥነት እና SEO ማስተካከያ',
+        pkg3_tag: 'ሙሉ ሲስተም',
+        pkg3_name: 'ሞባይል አፕ (Android & iOS)',
+        pkg3_desc: 'ለAndroid እና iOS የሚሰራ መተግበሪያ ከሙሉ አድሚን መቆጣጠሪያ (Admin Dashboard) ጋር።',
+        pkg3_f1: '✓ Android እና iOS መተግበሪያ',
+        pkg3_f2: '✓ የትዕዛዝ እና ክፍያ መቆጣጠሪያ',
+        pkg3_f3: '✓ የ3 ወር ነጻ የቴክኒክ ድጋፍ',
+        pkg_btn: 'ይህን ጥቅል ምረጥ',
+        demo_badge: 'ቀጥታ ሙከራ እና የጠረጴዛ QR ኮድ',
+        demo_title: 'ዲጂታል ሜኑ እና የጠረጴዛ QR ኮድ ይሞክሩ',
+        demo_subtitle: 'የጠረጴዛ ቁጥር ይቀይሩ፣ ስካን የሚደረግ QR ኮድ ይፍጠሩ፣ ያውርዱ ወይም Print ያድርጉ፤ እንዲሁም የሜኑ ትዕዛዝ ይሞክሩ።',
+        qr_badge: 'ቀጥታ የጠረጴዛ QR ፈጣሪ',
+        qr_title: 'የጠረጴዛ ቁጥር በመቀየር QR ኮድ ያመንጩ',
+        qr_desc: 'ለእያንዳንዱ ጠረጴዛ የተለየ ሊንክ የያዘ QR ኮድ ይፍጠሩ። ደንበኞች በስልካቸው ስካን ሲያደርጉ የጠረጴዛውን ቁጥር በቀጥታ ይከፍታል።',
+        qr_table_label: 'ጠረጴዛ ቁጥር / ስም:',
+        qr_url_label: 'የQR ኮድ አድራሻ (Target URL):',
+        qr_download_btn: '⬇ Download QR (PNG)',
+        qr_print_btn: '🖨 Print Table QR',
+        qr_scan_hint: 'ሜኑ ለማየት በስልክዎ ስካን ያድርጉ',
+        demo_table_prefix: 'ጠረጴዛ',
+        demo_table_suffix: 'QR ዲጂታል ሜኑ',
+        cat_all: 'ሁሉም',
+        cat_coffee: 'ቡና',
+        cat_food: 'ምግብ',
+        cart_title: 'የደንበኛ ትዕዛዝ (Demo Cart)',
+        cart_empty: 'ከግራ በኩል ያሉትን ምግቦች ወይም መጠጦች "+ ጨምር" በመጫን ይሞክሩ።',
+        cart_total_label: 'ጠቅላላ ድምር',
+        cart_order_btn: 'ትዕዛዝ ላክ (Demo)',
+        add_btn: '+ ጨምር',
+        order_empty_err: 'እባክዎ መጀመሪያ ከሜኑው ይምረጡ።',
+        order_sent_ok: '✓ ትዕዛዝዎ በተሳካ ሁኔታ ተልኳል! (Demo)',
+        testi_badge: 'የደንበኞች አስተያየት',
+        testi_title: 'ደንበኞቻችን ምን ይላሉ?',
+        testi_subtitle: 'ዲጂታል ሜኑ፣ ዌብሳይት እና ሞባይል አፕ ያሰሩ የንግድ ባለቤቶች እውነተኛ ልምድ።',
+        testi1_quote: '"የካፌያችንን QR ዲጂታል ሜኑ ካስጀመርን በኋላ የወረቀት ሜኑ ህትመት ወጪ ቀነሰልን። ደንበኞቻችን ዋጋ እና ምስል በቀላሉ እያዩ ያዛሉ፤ እኛም በሰከንዶች ውስጥ ዋጋ እንቀይራለን።"',
+        testi1_role: 'Riyadh Roasters Café — Founder',
+        testi2_quote: '"Axumora የሰራልን ዌብሳይት በጣም ፈጣን እና ለስልክ የተመቸ ነው። ደንበኞቻችን በቀጥታ ከዌብሳይቱ ወደ ዋትስአፕ እየገቡ የአገልግሎት ጥያቄ ይልካሉ። የአሰራር ሂደቱም ግልጽ ነበር።"',
+        testi2_role: 'Sheba Boutique — Managing Director',
+        testi3_quote: '"የሞባይል አፕሊኬሽናችን ከተሰራ ጀምሮ ተደጋጋሚ ትዕዛዞቻችን በከፍተኛ ሁኔታ ጨምረዋል። የአድሚን ዳሽቦርዱ ትዕዛዞችን በአንድ ቦታ ለመከታተል በጣም ቀላል አድርጎልናል።"',
+        testi3_role: 'SwiftDelivery — Operations Lead',
+        pay_badge: 'ግልጽ የስራ እና የክፍያ ሂደት',
+        pay_title: 'ፕሮጀክት ሲያሰሩ እንዴት እንሰራለን?',
+        pay_subtitle: 'ፍላጎትዎን ከላኩልን በኋላ ስለ ዋጋ እና ስለ ስራው ዝርዝር በቀጥታ በዋትስአፕ ተወያይተን እንስማማለን።',
+        step1_num: '01 • ምክክር እና ዋጋ',
+        step1_title: 'በዋትስአፕ ቀጥታ ውይይት',
+        step1_desc: 'ከታች ባለው ቅጽ የሚፈልጉትን አፕ ወይም ዌብሳይት ሲመርጡ በቀጥታ ወደ ዋትስአፕ ይገባል፤ ዝርዝር ፍላጎትዎን ተወያይተን ትክክለኛውን ዋጋ እና ጊዜ እንነግርዎታለን።',
+        step2_num: '02 • 40% ቅድመ-ክፍያ',
+        step2_title: 'ስራ መጀመሪያ (Advance)',
+        step2_desc: 'በዋጋው ስንስማማ ስራውን ለመጀመር 40% ቅድመ-ክፍያ በባንክ ወይም በተስማማንበት የክፍያ አማራጭ (SAR ወይም ETB) ይፈጸማል።',
+        step3_num: '03 • 60% ርክክብ ላይ',
+        step3_title: 'ሲጠናቀቅ የሚከፈል',
+        step3_desc: 'አፕሊኬሽኑ ወይም ዌብሳይቱ ሙሉ በሙሉ ተሰርቶ ሲፈተሽና ሲረከቡ ቀሪውን 60% ክፍያ ይፈጽማሉ።',
+        faq_badge: 'ተደጋጋሚ ጥያቄዎች (FAQ)',
+        faq_title: 'ስለ አሰራራችን የተለመዱ ጥያቄዎች',
+        faq_subtitle: 'ስለ ሞባይል አፕ፣ ዌብሳይት፣ ዲጂታል ሜኑ እና የክፍያ ሂደት መልሶችን ከዚህ ያግኙ።',
+        form_badge: 'ቀጥታ የዋትስአፕ መገናኛ',
+        form_title: 'ስለ ፕሮጀክትዎ እና ክፍያ እንወያይ',
+        form_subtitle: 'የሚፈልጉትን አገልግሎት፣ ምንዛሬ እና ግምታዊ በጀት ይምረጡ። ቁልፉን ሲጫኑ መረጃዎ ተዘጋጅቶ በቀጥታ ወደ Axumora ዋትስአፕ ይላካል።',
+        lbl_name: 'ስምዎ ወይም የድርጅትዎ ስም *',
+        lbl_phone: 'የእርስዎ ስልክ ቁጥር *',
+        lbl_service: 'የሚፈልጉት አገልግሎት *',
+        lbl_budget: 'ግምታዊ በጀት (Budget Range) *',
+        lbl_paymethod: 'የሚመርጡት የክፍያ መንገድ',
+        lbl_details: 'ስለ ፕሮጀክቱ ዝርዝር ሀሳብ',
+        btn_submit: 'መረጃውን በዋትስአፕ ላክ (+966 53 996 5585)',
+        footer_text: 'WhatsApp: +966 53 996 5585 • የሞባይል መተግበሪያ፣ ዌብሳይት እና ዲጂታል ሜኑ'
+      },
+      en: {
+        nav_services: 'Services',
+        nav_portfolio: 'Portfolio',
+        nav_pricing: 'Pricing',
+        nav_demo: 'Digital Menu',
+        nav_testimonials: 'Reviews',
+        nav_faq: 'FAQ',
+        nav_cta: 'Start Project',
+        hero_badge: 'Modern, Fast & Future-Ready Technology',
+        hero_title: 'We build modern <span class="text-brand-purple">Apps, Websites</span> & <span class="text-brand-purple">Digital Menus</span>.',
+        hero_desc: 'Help your customers reach you effortlessly, browse your menu via QR code, and scale your business with fast, reliable digital solutions.',
+        hero_btn_start: 'Start Your Project',
+        hero_btn_portfolio: 'View Our Work',
+        hero_img_caption: 'Mobile Apps • Responsive Websites • QR Digital Menus',
+        srv_title: 'Our Core Services',
+        srv_subtitle: 'Three tailored digital solutions built to grow your business.',
+        srv1_title: 'Mobile Application (Android & iOS)',
+        srv1_desc: 'Custom mobile apps for Android and iOS with smooth ordering, payment integration, and instant push notifications.',
+        srv1_b1: '✓ Clean, intuitive user interface',
+        srv1_b2: '✓ High performance & reliable security',
+        srv2_title: 'Modern Business Website',
+        srv2_desc: 'Fast, responsive websites engineered to showcase your brand professionally on every phone, tablet, and desktop.',
+        srv2_b1: '✓ Search engine optimized (SEO)',
+        srv2_b2: '✓ Mobile-first responsive design',
+        srv3_title: 'QR Digital Menu',
+        srv3_desc: 'Smart QR menus for cafés, restaurants, and hotels—update prices anytime without reprinting paper menus.',
+        srv3_b1: '✓ Zero printing costs & instant price edits',
+        srv3_b2: '✓ Rich dish photos & descriptions',
+        port_badge: 'Our Portfolio',
+        port_title: 'Projects Built by Axumora',
+        port_subtitle: 'Explore mobile applications, modern websites, and QR digital menus crafted for businesses.',
+        port_filter_all: 'All Projects',
+        port_filter_app: 'Mobile Apps',
+        port_filter_web: 'Websites',
+        port_filter_menu: 'Digital Menus',
+        port_order_similar: 'Request Similar →',
+        price_badge: 'Transparent Packages',
+        price_title: 'Service Pricing Packages',
+        price_subtitle: 'Switch between Saudi Riyal (SAR) and Ethiopian Birr (ETB) to view package rates.',
+        price_starting: 'starting',
+        pkg1_tag: 'Cafés & Restaurants',
+        pkg1_name: 'Digital Menu (QR Menu)',
+        pkg1_desc: 'Smart QR menu with instant WhatsApp ordering and easy price management.',
+        pkg1_f1: '✓ Custom Table QR Code Design',
+        pkg1_f2: '✓ Amharic, English & Arabic support',
+        pkg1_f3: '✓ Direct WhatsApp order routing',
+        pkg2_tag: 'Best for Businesses',
+        pkg2_name: 'Business Website',
+        pkg2_desc: 'Complete responsive business website with WhatsApp & payment integration.',
+        pkg2_f1: '✓ Full Responsive Web Design',
+        pkg2_f2: '✓ WhatsApp & Payment Gateway setup',
+        pkg2_f3: '✓ High-speed hosting & SEO setup',
+        pkg3_tag: 'Complete System',
+        pkg3_name: 'Mobile App (Android & iOS)',
+        pkg3_desc: 'Native-feel Android & iOS app complete with an Admin Control Dashboard.',
+        pkg3_f1: '✓ Android & iOS Mobile Apps',
+        pkg3_f2: '✓ Order & Payment Admin Dashboard',
+        pkg3_f3: '✓ 3 Months Free Technical Support',
+        pkg_btn: 'Select Package',
+        demo_badge: 'Live Demo & Table QR Code',
+        demo_title: 'Try the Digital Menu & Table QR Generator',
+        demo_subtitle: 'Change the table number, generate a scannable QR code, download or print it, and test ordering.',
+        qr_badge: 'Live Table QR Generator',
+        qr_title: 'Generate a QR Code by Changing Table Number',
+        qr_desc: 'Create a unique QR link per table so guests scanning with their phone camera open the menu with their table pre-selected.',
+        qr_table_label: 'Table Number / Name:',
+        qr_url_label: 'Encoded QR Target URL:',
+        qr_download_btn: '⬇ Download QR (PNG)',
+        qr_print_btn: '🖨 Print Table QR',
+        qr_scan_hint: 'Scan with your phone camera to view menu',
+        demo_table_prefix: 'Table',
+        demo_table_suffix: 'QR Digital Menu',
+        cat_all: 'All',
+        cat_coffee: 'Coffee',
+        cat_food: 'Food',
+        cart_title: 'Customer Order (Demo Cart)',
+        cart_empty: 'Click "+ Add" on any item on the left to test ordering.',
+        cart_total_label: 'Total Amount',
+        cart_order_btn: 'Send Order (Demo)',
+        add_btn: '+ Add',
+        order_empty_err: 'Please select an item from the menu first.',
+        order_sent_ok: '✓ Order sent to kitchen successfully! (Demo)',
+        testi_badge: 'Client Testimonials',
+        testi_title: 'What Our Clients Say',
+        testi_subtitle: 'Real feedback from business owners using Axumora digital menus, websites, and mobile apps.',
+        testi1_quote: '"Since launching our QR digital menu, we cut paper printing costs and let customers browse photos and prices effortlessly while we update items in seconds."',
+        testi1_role: 'Riyadh Roasters Café — Founder',
+        testi2_quote: '"Our Axumora website loads fast on every device and routes customer inquiries straight to WhatsApp. The project workflow and milestones were super clear."',
+        testi2_role: 'Sheba Boutique — Managing Director',
+        testi3_quote: '"Repeat orders grew noticeably after launching our mobile app, and the admin dashboard makes managing incoming orders from one screen simple."',
+        testi3_role: 'SwiftDelivery — Operations Lead',
+        pay_badge: 'Clear Workflow & Payment',
+        pay_title: 'How We Collaborate & Settle Payment',
+        pay_subtitle: 'Send your project requirements below and we will finalize scope, timeline, and payment directly on WhatsApp.',
+        step1_num: '01 • Quote & Scope',
+        step1_title: 'Direct WhatsApp Consultation',
+        step1_desc: 'Select your desired app, website, or menu below to open a direct WhatsApp chat where we confirm exact pricing and timeline.',
+        step2_num: '02 • 40% Advance',
+        step2_title: 'Project Kickoff Deposit',
+        step2_desc: 'Once agreed, a 40% advance payment via bank transfer or mobile payment (in SAR or ETB) kicks off development.',
+        step3_num: '03 • 60% Upon Delivery',
+        step3_title: 'Final Handover Settlement',
+        step3_desc: 'The remaining 60% balance is settled once your app or website is completed, tested, and handed over.',
+        faq_badge: 'Frequently Asked Questions',
+        faq_title: 'Common Questions About Our Process',
+        faq_subtitle: 'Answers to common questions about mobile apps, websites, digital menus, and payments.',
+        form_badge: 'Direct WhatsApp Connect',
+        form_title: 'Discuss Your Project & Payment',
+        form_subtitle: 'Choose your service, currency, and estimated budget. Clicking submit sends your formatted brief directly to Axumora on WhatsApp.',
+        lbl_name: 'Your Name or Business Name *',
+        lbl_phone: 'Your Phone Number *',
+        lbl_service: 'Service Needed *',
+        lbl_budget: 'Estimated Budget Range *',
+        lbl_paymethod: 'Preferred Payment Method',
+        lbl_details: 'Project Details & Features',
+        btn_submit: 'Send Brief via WhatsApp (+966 53 996 5585)',
+        footer_text: 'WhatsApp: +966 53 996 5585 • Mobile Apps, Websites & Digital Menus'
+      }
+    };
+
+    const portfolioData = [
+      {
+        id: 'p1',
+        category: 'app',
+        badge_am: 'ሞባይል አፕ (Android & iOS)',
+        badge_en: 'Mobile App (Android & iOS)',
+        title_am: 'SwiftDelivery — የትዕዛዝ እና ዴሊቨሪ አፕ',
+        title_en: 'SwiftDelivery — Order & Delivery App',
+        desc_am: 'ደንበኞች በቀጥታ ምግብና ሸቀጦችን የሚያዙበት፣ ቦታ በካርታ የሚከታተሉበት እና በኦንላይን የሚከፍሉበት መተግበሪያ።',
+        desc_en: 'Real-time ordering, live map tracking, and seamless in-app payment experience for iOS & Android.',
+        img: 'https://images.unsplash.com/photo-1551650975-87deedd944c3?auto=format&fit=crop&w=800&q=80',
+        serviceIndex: 0
+      },
+      {
+        id: 'p2',
+        category: 'web',
+        badge_am: 'ዘመናዊ ዌብሳይት',
+        badge_en: 'Corporate Website',
+        title_am: 'Habesha Logistics & Trade Web',
+        title_en: 'Habesha Logistics & Trade Web',
+        desc_am: 'የንግድ አገልግሎቶችን በዝርዝር የሚያስተዋውቅ፣ የደንበኞች መጠይቅ መቀበያ እና በ3 ቋንቋ የሚሰራ ድረ-ገጽ።',
+        desc_en: 'Multilingual corporate platform with service showcase, quote request system, and fast SEO performance.',
+        img: 'https://images.unsplash.com/photo-1467232004584-a241de8bcf5d?auto=format&fit=crop&w=800&q=80',
+        serviceIndex: 1
+      },
+      {
+        id: 'p3',
+        category: 'menu',
+        badge_am: 'QR ዲጂታል ሜኑ',
+        badge_en: 'QR Digital Menu',
+        title_am: 'Riyadh Roasters Café QR Menu',
+        title_en: 'Riyadh Roasters Café QR Menu',
+        desc_am: 'በጠረጴዛ ላይ QR ኮድ ስካን በማድረግ የሚከፈት፣ ባለምስል ሜኑ እና ቀጥታ ወደ ዋትስአፕ ትዕዛዝ መላኪያ ሲስተም።',
+        desc_en: 'Table-scan QR menu with high-res food photography, instant price edits, and WhatsApp table ordering.',
+        img: 'https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=800&q=80',
+        serviceIndex: 2
+      },
+      {
+        id: 'p4',
+        category: 'app',
+        badge_am: 'ሞባይል አፕ (Booking)',
+        badge_en: 'Booking Mobile App',
+        title_am: 'NileCare — የቀጠሮ መያዣ አፕሊኬሽን',
+        title_en: 'NileCare — Appointment Booking App',
+        desc_am: 'ለክሊኒኮች እና የውበት ሳሎኖች ደንበኞች በስልካቸው ሰዓት መርጠው ቀጠሮ የሚይዙበት ቀላል መተግበሪያ።',
+        desc_en: 'Smart scheduling mobile app with automated SMS/WhatsApp reminders and admin calendar sync.',
+        img: 'https://images.unsplash.com/photo-1526498460520-4c246339dccb?auto=format&fit=crop&w=800&q=80',
+        serviceIndex: 0
+      },
+      {
+        id: 'p5',
+        category: 'web',
+        badge_am: 'ኢ-ኮሜርስ ዌብሳይት',
+        badge_en: 'E-Commerce Website',
+        title_am: 'Sheba Boutique Online Store',
+        title_en: 'Sheba Boutique Online Store',
+        desc_am: 'የልብስ እና የስጦታ እቃዎችን በመስመር ላይ ለመሸጥ የተሰራ ፈጣን ዌብሳይት ከቀላል የክፍያ ማገናኛ ጋር።',
+        desc_en: 'Modern online storefront with product filtering, mobile checkout, and WhatsApp order confirmation.',
+        img: 'sheba-ecommerce.jpg',
+        serviceIndex: 1
+      },
+      {
+        id: 'p6',        category: 'menu',
+        badge_am: 'ሆቴል ዲጂታል ሜኑ',
+        badge_en: 'Hotel & Lounge Menu',
+        title_am: 'Axum Lounge & Restaurant Menu',
+        title_en: 'Axum Lounge & Restaurant Menu',
+        desc_am: 'በአማርኛ፣ አረብኛ እና እንግሊዝኛ የሚሰራ ዲጂታል ሜኑ፤ ባለቤቱ በማንኛውም ሰዓት ዋጋ እና ምግብ መቀየር የሚችልበት።',
+        desc_en: 'Trilingual digital menu (Amharic, Arabic & English) with an easy owner dashboard for instant updates.',
+        img: 'https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=800&q=80',
+        serviceIndex: 2
+      }
+    ];
+
+    const faqData = [
+      {
+        q_am: 'ፕሮጀክት ለመስራት ምን ያህል ጊዜ ይወስዳል?',
+        q_en: 'How long does it take to build a project?',
+        a_am: 'QR ዲጂታል ሜኑ በአማካይ ከ3 እስከ 7 ቀናት፣ ዘመናዊ ዌብሳይት ከ1 እስከ 3 ሳምንታት፣ የሞባይል አፕሊኬሽን ደግሞ እንደ ባህሪያቱ ብዛት ከ3 እስከ 6 ሳምንታት ይወስዳል። ትክክለኛውን ጊዜ በዋትስአፕ ተወያይተን እንወስናለን።',
+        a_en: 'A QR digital menu typically takes 3–7 days, a business website 1–3 weeks, and a mobile app 3–6 weeks depending on features and complexity.'
+      },
+      {
+        q_am: 'የክፍያ አሰራሩ እንዴት ነው? (SAR እና ETB)',
+        q_en: 'How does the payment schedule work? (SAR & ETB)',
+        a_am: 'በዋጋው ስንስማማ ስራውን ለመጀመር 40% ቅድመ-ክፍያ (Advance) ይፈጸማል፤ ፕሮጀክቱ ሙሉ በሙሉ ተጠናቆ ሲፈተሽና ሲረከቡ ቀሪውን 60% ይከፍላሉ። ክፍያውን በሳውዲ ሪያል (SAR) ወይም በኢትዮጵያ ብር (ETB) መፈጸም ይችላሉ።',
+        a_en: 'Once scope and pricing are agreed, a 40% advance kicks off work, and the remaining 60% is settled upon completion and handover. Payments can be made in SAR or ETB.'
+      },
+      {
+        q_am: 'በዲጂታል ሜኑ ላይ ዋጋ ወይም ምግብ በራሴ መቀየር እችላለሁ?',
+        q_en: 'Can I update menu items and prices myself?',
+        a_am: 'አዎ! በቀላል የአስተዳደር ገጽ (Admin Panel) አማካኝነት አዳዲስ ምግቦችን/መጠጦችን መጨመር፣ ምስል ማስገባት እና ዋጋ በማንኛውም ሰዓት ያለ ምንም ተጨማሪ ወጪ መቀየር ይችላሉ።',
+        a_en: 'Yes! Through a simple management panel, you can add items, upload photos, and update prices anytime without reprinting paper menus.'
+      },
+      {
+        q_am: 'የሞባይል አፕ ለAndroidም ለiOSም ይሰራል?',
+        q_en: 'Are mobile apps built for both Android and iOS?',
+        a_am: 'አዎ! ለደንበኞችዎ እና ለንግድዎ የሚስማማ መተግበሪያ በAndroid እና iOS ላይ በጥራት እንዲሰራ እናዘጋጃለን፣ ከአድሚን መቆጣጠሪያ ዳሽቦርድ ጋር።',
+        a_en: 'Yes! We build cross-platform mobile apps for Android and iOS paired with an admin dashboard to manage orders, users, and notifications.'
+      },
+      {
+        q_am: 'ፕሮጀክቱ ከተረከብን በኋላ ድጋፍ እና ማሻሻያ ታደርጋላችሁ?',
+        q_en: 'Do you provide support and maintenance after delivery?',
+        a_am: 'አዎ! ከርክክብ በኋላ የቴክኒክ ድጋፍ እንሰጣለን፤ እንዲሁም ወደፊት አዳዲስ ባህሪያትን መጨመር ወይም ማሻሻል ሲፈልጉ በቀጥታ በዋትስአፕ ልንረዳዎ ዝግጁ ነን።',
+        a_en: 'Yes! We provide post-launch technical support and are available whenever you want to add new features or scale your platform.'
+      }
+    ];
+
+    const packagePrices = {
+      SAR: { pkg1: '750 SAR', pkg2: '1,500 SAR', pkg3: '3,500 SAR' },
+      ETB: { pkg1: '25,000 ETB', pkg2: '55,000 ETB', pkg3: '130,000 ETB' }
+    };
+
+    const budgetOptions = {
+      SAR: [
+        '750 – 1,200 SAR (QR Digital Menu)',
+        '1,500 – 2,500 SAR (Business Website)',
+        '3,500 – 6,000+ SAR (Mobile App Android & iOS)',
+        'Let’s Discuss on WhatsApp'
+      ],
+      ETB: [
+        '25,000 – 40,000 ETB (QR Digital Menu)',
+        '55,000 – 90,000 ETB (Business Website)',
+        '130,000 – 250,000+ ETB (Mobile App Android & iOS)',
+        'በዋትስአፕ ተወያይተን እንወስን (Let’s Discuss)'
+      ]
+    };
+
+    const paymentOptions = {
+      am: [
+        'በሳውዲ ባንክ ማስተላለፍ (Saudi Bank Transfer / STC Pay)',
+        'በኢትዮጵያ ባንክ / ቴሌብር (CBE / Telebirr)',
+        'በአካል ተገናኝቶ መክፈል (In-Person)'
+      ],
+      en: [
+        'Saudi Bank Transfer / STC Pay (SAR)',
+        'Ethiopian Bank Transfer / Telebirr (ETB)',
+        'In-Person Settlement'
+      ]
+    };
+
+    const menuData = [
+      { id: 1, name_am: 'ስፔሻል ማኪያቶ', name_en: 'Special Macchiato', category: 'coffee', price_SAR: 12, price_ETB: 120, desc_am: 'ትኩስ የተቆላ የኢትዮጵያ ቡና', desc_en: 'Freshly roasted Ethiopian espresso & foam' },
+      { id: 2, name_am: 'አሜሪካኖ ቡና', name_en: 'Iced Americano', category: 'coffee', price_SAR: 14, price_ETB: 110, desc_am: 'ንጹሕ ጥቁር ቡና', desc_en: 'Rich double-shot black coffee' },
+      { id: 3, name_am: 'ክለብ ሳንድዊች', name_en: 'Club Sandwich', category: 'food', price_SAR: 28, price_ETB: 420, desc_am: 'በዶሮ፣ እንቁላል እና ትኩስ አትክልት', desc_en: 'Grilled chicken, egg & fresh greens' },
+      { id: 4, name_am: 'ስፔሻል በርገር', name_en: 'Signature Beef Burger', category: 'food', price_SAR: 34, price_ETB: 490, desc_am: 'በቺዝ እና ልዩ ሶስ የተዘጋጀ', desc_en: 'Juicy beef patty with cheddar & house sauce' }
+    ];
+
+    function getCleanTableCode() {
+      const raw = document.getElementById('table-number-input').value.trim();
+      return raw || '04';
+    }
+
+    function buildTableMenuUrl(tableCode) {
+      const base = window.location.href.split('#')[0];
+      const sep = base.includes('?') ? '&' : '?';
+      return `${base}${sep}table=${encodeURIComponent(tableCode)}#menu-demo`;
+    }
+
+    function setQuickTable(val) {
+      document.getElementById('table-number-input').value = val;
+      updateTableQR();
+    }
+
+    function updateTableQR() {
+      const tableCode = getCleanTableCode();
+      const targetUrl = buildTableMenuUrl(tableCode);
+      const t = translations[currentLang];
+
+      document.getElementById('qr-target-url').textContent = targetUrl;
+      document.getElementById('qr-card-table-label').textContent = `${t.demo_table_prefix} #${tableCode}`;
+      document.getElementById('demo-table-indicator').textContent = `${t.demo_table_prefix} #${tableCode} • ${t.demo_table_suffix}`;
+
+      const canvas = document.getElementById('qr-canvas');
+      if (window.QRCode && typeof window.QRCode.toCanvas === 'function') {
+        window.QRCode.toCanvas(canvas, targetUrl, {
+          width: 176,
+          margin: 1,
+          color: {
+            dark: '#1E0B36',
+            light: '#FFFFFF'
+          }
+        }, function (err) {
+          if (err) {
+            drawFallbackQR(canvas, targetUrl);
+          }
+        });
+      } else {
+        drawFallbackQR(canvas, targetUrl);
+      }
+    }
+
+    function drawFallbackQR(canvas, text) {
+      const ctx = canvas.getContext('2d');
+      ctx.fillStyle = '#FFFFFF';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.fillStyle = '#1E0B36';
+      ctx.font = 'bold 12px monospace';
+      ctx.textAlign = 'center';
+      ctx.fillText('QR READY', canvas.width / 2, canvas.height / 2 - 8);
+      ctx.font = '10px monospace';
+      ctx.fillText(text.slice(-26), canvas.width / 2, canvas.height / 2 + 10);
+    }
+
+    function downloadQRCode() {
+      const tableCode = getCleanTableCode().replace(/[^a-zA-Z0-9_-]/g, '_');
+      const qrCanvas = document.getElementById('qr-canvas');
+      const exportCanvas = document.createElement('canvas');
+      exportCanvas.width = 420;
+      exportCanvas.height = 500;
+      const ctx = exportCanvas.getContext('2d');
+
+      ctx.fillStyle = '#FFFFFF';
+      ctx.fillRect(0, 0, exportCanvas.width, exportCanvas.height);
+
+      ctx.strokeStyle = '#DDD6FE';
+      ctx.lineWidth = 6;
+      ctx.strokeRect(12, 12, exportCanvas.width - 24, exportCanvas.height - 24);
+
+      ctx.fillStyle = '#7C3AED';
+      ctx.font = 'bold 20px sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('AXUMORA DIGITAL MENU', exportCanvas.width / 2, 62);
+
+      ctx.fillStyle = '#1E0B36';
+      ctx.font = 'bold 30px sans-serif';
+      ctx.fillText(`Table #${getCleanTableCode()}`, exportCanvas.width / 2, 105);
+
+      ctx.drawImage(qrCanvas, 90, 130, 240, 240);
+
+      ctx.fillStyle = '#4C1D95';
+      ctx.font = '16px sans-serif';
+      ctx.fillText('Scan to Open Menu & Order', exportCanvas.width / 2, 415);
+
+      const link = document.createElement('a');
+      link.download = `Axumora-Table-${tableCode}-QR.png`;
+      link.href = exportCanvas.toDataURL('image/png');
+      link.click();
+    }
+
+    function printQRCode() {
+      updateTableQR();
+      window.print();
+    }
+
+    function renderFaq() {
+      const container = document.getElementById('faq-list');
+      container.innerHTML = faqData.map((item, idx) => {
+        const isOpen = openFaqIndex === idx;
+        const q = currentLang === 'am' ? item.q_am : item.q_en;
+        const a = currentLang === 'am' ? item.a_am : item.a_en;
+
+        return `
+          <div class="bg-[#FAF7FF] rounded-2xl border ${isOpen ? 'border-brand-purple shadow-sm' : 'border-purple-200'} overflow-hidden transition">
+            <button onclick="toggleFaq(${idx})" class="w-full px-6 py-4 text-left flex items-center justify-between gap-4">
+              <span class="font-bold text-sm sm:text-base text-brand-dark">${q}</span>
+              <span class="text-brand-purple font-extrabold text-lg shrink-0">${isOpen ? '−' : '+'}</span>
+            </button>
+            <div class="${isOpen ? 'block' : 'hidden'} px-6 pb-5 text-sm text-purple-950/75 leading-relaxed border-t border-purple-100 pt-3">
+              ${a}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function toggleFaq(idx) {
+      openFaqIndex = openFaqIndex === idx ? -1 : idx;
+      renderFaq();
+    }
+
+    function renderPortfolio(filter = 'all') {
+      currentPortfolioFilter = filter;
+      const grid = document.getElementById('portfolio-grid');
+      const t = translations[currentLang];
+      const items = filter === 'all' ? portfolioData : portfolioData.filter(p => p.category === filter);
+
+      grid.innerHTML = items.map(item => {
+        const badge = currentLang === 'am' ? item.badge_am : item.badge_en;
+        const title = currentLang === 'am' ? item.title_am : item.title_en;
+        const desc = currentLang === 'am' ? item.desc_am : item.desc_en;
+
+        return `
+          <div class="group bg-[#FAF7FF] rounded-2xl border border-purple-200 overflow-hidden shadow-sm hover:shadow-xl hover:border-brand-purple transition flex flex-col justify-between">
+            <div>
+              <div class="relative overflow-hidden h-52 bg-brand-dark">
+                <img 
+                  src="${item.img}" 
+                  alt="${title}" 
+                  class="w-full h-full object-cover group-hover:scale-105 transition duration-500"
+                />
+                <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-brand-dark/90 backdrop-blur-sm text-white text-xs font-semibold">
+                  ${badge}
+                </span>
+              </div>
+              <div class="p-6">
+                <h3 class="text-lg font-bold text-brand-dark mb-2">${title}</h3>
+                <p class="text-purple-950/75 text-sm leading-relaxed">${desc}</p>
+              </div>
+            </div>
+            <div class="px-6 pb-6 pt-3 border-t border-purple-100 flex items-center justify-between">
+              <span class="text-xs font-semibold text-purple-900/50">Axumora Studio</span>
+              <button onclick="inquirePortfolioItem(${item.serviceIndex}, '${title.replace(/'/g, "\\'")}')" class="text-xs font-bold text-brand-purple hover:text-purple-800 transition">
+                ${t.port_order_similar}
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function filterPortfolio(cat, btnEl) {
+      document.querySelectorAll('.port-filter-btn').forEach(btn => {
+        btn.classList.remove('bg-brand-dark', 'text-white');
+        btn.classList.add('bg-[#FAF7FF]', 'border', 'border-purple-200', 'text-brand-dark');
+      });
+      if (btnEl) {
+        btnEl.classList.remove('bg-[#FAF7FF]', 'border', 'border-purple-200', 'text-brand-dark');
+        btnEl.classList.add('bg-brand-dark', 'text-white');
+      }
+      renderPortfolio(cat);
+    }
+
+    function inquirePortfolioItem(serviceIdx, projectTitle) {
+      document.getElementById('project-type').selectedIndex = serviceIdx;
+      const detailsBox = document.getElementById('project-details');
+      detailsBox.value = currentLang === 'am'
+        ? `በPortfolio ላይ እንዳየሁት "${projectTitle}" አይነት ፕሮጀክት ማሰራት እፈልጋለሁ።`
+        : `I would like to build a project similar to "${projectTitle}" from your portfolio.`;
+      document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function setLanguage(lang) {
+      currentLang = lang;
+      document.documentElement.lang = lang;
+
+      document.getElementById('lang-am').className = lang === 'am'
+        ? 'px-2.5 py-1 rounded-md bg-brand-purple text-white transition'
+        : 'px-2.5 py-1 rounded-md text-brand-dark hover:bg-purple-200 transition';
+      document.getElementById('lang-en').className = lang === 'en'
+        ? 'px-2.5 py-1 rounded-md bg-brand-purple text-white transition'
+        : 'px-2.5 py-1 rounded-md text-brand-dark hover:bg-purple-200 transition';
+
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (translations[lang][key]) {
+          el.innerHTML = translations[lang][key];
+        }
+      });
+
+      updateTableQR();
+      renderPortfolio(currentPortfolioFilter);
+      renderFaq();
+      updateFormDropdowns();
+      renderMenu(currentFilter);
+      updateCart();
+    }
+
+    function setCurrency(curr) {
+      currentCurrency = curr;
+
+      ['curr-SAR', 'pkg-curr-SAR'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) {
+          el.className = curr === 'SAR'
+            ? (id.startsWith('pkg') ? 'px-4 py-2 rounded-lg text-xs font-bold bg-brand-dark text-white transition' : 'px-2.5 py-1 rounded-md bg-brand-dark text-white transition')
+            : (id.startsWith('pkg') ? 'px-4 py-2 rounded-lg text-xs font-bold text-brand-dark hover:bg-purple-200/70 transition' : 'px-2.5 py-1 rounded-md text-brand-dark hover:bg-purple-200 transition');
+        }
+      });
+
+      ['curr-ETB', 'pkg-curr-ETB'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) {
+          el.className = curr === 'ETB'
+            ? (id.startsWith('pkg') ? 'px-4 py-2 rounded-lg text-xs font-bold bg-brand-dark text-white transition' : 'px-2.5 py-1 rounded-md bg-brand-dark text-white transition')
+            : (id.startsWith('pkg') ? 'px-4 py-2 rounded-lg text-xs font-bold text-brand-dark hover:bg-purple-200/70 transition' : 'px-2.5 py-1 rounded-md text-brand-dark hover:bg-purple-200 transition');
+        }
+      });
+
+      document.getElementById('price-pkg1').textContent = packagePrices[curr].pkg1;
+      document.getElementById('price-pkg2').textContent = packagePrices[curr].pkg2;
+      document.getElementById('price-pkg3').textContent = packagePrices[curr].pkg3;
+
+      updateFormDropdowns();
+      renderMenu(currentFilter);
+      updateCart();
+    }
+
+    function updateFormDropdowns() {
+      const budgetSelect = document.getElementById('project-budget');
+      budgetSelect.innerHTML = budgetOptions[currentCurrency]
+        .map(opt => `<option value="${opt}">${opt}</option>`)
+        .join('');
+
+      const paySelect = document.getElementById('payment-method');
+      paySelect.innerHTML = paymentOptions[currentLang]
+        .map(opt => `<option value="${opt}">${opt}</option>`)
+        .join('');
+    }
+
+    function selectPackage(pkgKey) {
+      const serviceSelect = document.getElementById('project-type');
+      const budgetSelect = document.getElementById('project-budget');
+
+      if (pkgKey === 'pkg1') {
+        serviceSelect.selectedIndex = 2;
+        budgetSelect.selectedIndex = 0;
+      } else if (pkgKey === 'pkg2') {
+        serviceSelect.selectedIndex = 1;
+        budgetSelect.selectedIndex = 1;
+      } else if (pkgKey === 'pkg3') {
+        serviceSelect.selectedIndex = 0;
+        budgetSelect.selectedIndex = 2;
+      }
+
+      document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function renderMenu(filter = 'all') {
+      currentFilter = filter;
+      const container = document.getElementById('menu-items');
+      const items = filter === 'all' ? menuData : menuData.filter(i => i.category === filter);
+      const t = translations[currentLang];
+
+      container.innerHTML = items.map(item => {
+        const name = currentLang === 'am' ? item.name_am : item.name_en;
+        const desc = currentLang === 'am' ? item.desc_am : item.desc_en;
+        const price = currentCurrency === 'SAR' ? `${item.price_SAR} SAR` : `${item.price_ETB} ETB`;
+        return `
+          <div class="p-3.5 rounded-xl border border-purple-200 bg-white flex items-center justify-between hover:border-brand-purple transition">
+            <div>
+              <p class="font-semibold text-sm text-brand-dark">${name}</p>
+              <p class="text-xs text-purple-900/65">${desc}</p>
+              <p class="text-xs font-bold text-brand-purple mt-1">${price}</p>
+            </div>
+            <button onclick="addToCart(${item.id})" class="px-3 py-1.5 rounded-lg bg-brand-dark text-white text-xs font-semibold hover:bg-brand-purple transition">
+              ${t.add_btn}
+            </button>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function filterMenu(cat, btnEl) {
+      document.querySelectorAll('.cat-btn').forEach(btn => {
+        btn.classList.remove('bg-brand-dark', 'text-white');
+        btn.classList.add('bg-purple-100', 'text-brand-dark');
+      });
+      if (btnEl) {
+        btnEl.classList.remove('bg-purple-100', 'text-brand-dark');
+        btnEl.classList.add('bg-brand-dark', 'text-white');
+      }
+      renderMenu(cat);
+    }
+
+    function addToCart(id) {
+      const found = menuData.find(i => i.id === id);
+      cart.push(found);
+      updateCart();
+    }
+
+    function updateCart() {
+      const list = document.getElementById('cart-list');
+      const totalEl = document.getElementById('cart-total');
+      const t = translations[currentLang];
+
+      if (cart.length === 0) {
+        list.innerHTML = `<p class="text-purple-900/55 text-xs">${t.cart_empty}</p>`;
+        totalEl.textContent = `0 ${currentCurrency}`;
+        return;
+      }
+
+      list.innerHTML = cart.map(item => {
+        const name = currentLang === 'am' ? item.name_am : item.name_en;
+        const price = currentCurrency === 'SAR' ? `${item.price_SAR} SAR` : `${item.price_ETB} ETB`;
+        return `
+          <div class="flex items-center justify-between bg-white px-3 py-2 rounded-lg border border-purple-200">
+            <span class="text-xs font-medium text-brand-dark">${name}</span>
+            <span class="text-xs font-semibold text-brand-purple">${price}</span>
+          </div>
+        `;
+      }).join('');
+
+      const total = cart.reduce((sum, i) => sum + (currentCurrency === 'SAR' ? i.price_SAR : i.price_ETB), 0);
+      totalEl.textContent = `${total} ${currentCurrency}`;
+    }
+
+    function placeDemoOrder() {
+      const fb = document.getElementById('order-feedback');
+      const t = translations[currentLang];
+      if (cart.length === 0) {
+        fb.textContent = t.order_empty_err;
+        fb.classList.remove('hidden', 'text-emerald-700');
+        fb.classList.add('text-amber-700');
+        return;
+      }
+      fb.textContent = t.order_sent_ok;
+      fb.classList.remove('hidden', 'text-amber-700');
+      fb.classList.add('text-emerald-700');
+      cart = [];
+      updateCart();
+    }
+
+    function sendToWhatsApp(e) {
+      e.preventDefault();
+      const name = document.getElementById('client-name').value.trim();
+      const phone = document.getElementById('client-phone').value.trim();
+      const type = document.getElementById('project-type').value;
+      const budget = document.getElementById('project-budget').value;
+      const payment = document.getElementById('payment-method').value;
+      const details = document.getElementById('project-details').value.trim() || '-';
+
+      const message = currentLang === 'am'
+        ? `ሰላም Axumora! አዲስ ፕሮጀክት ማሰራት እፈልጋለሁ፡\n\n` +
+          `• ስም/ድርጅት: ${name}\n` +
+          `• ስልክ: ${phone}\n` +
+          `• አገልግሎት: ${type}\n` +
+          `• ምንዛሬ እና በጀት: ${budget} (${currentCurrency})\n` +
+          `• የክፍያ ምርጫ: ${payment}\n` +
+          `• ዝርዝር መግለጫ: ${details}`
+        : `Hello Axumora! I would like to start a new project:\n\n` +
+          `• Name/Business: ${name}\n` +
+          `• Phone: ${phone}\n` +
+          `• Service: ${type}\n` +
+          `• Budget (${currentCurrency}): ${budget}\n` +
+          `• Payment Method: ${payment}\n` +
+          `• Details: ${details}`;
+
+      const whatsappUrl = `https://wa.me/${AXUMORA_WHATSAPP}?text=${encodeURIComponent(message)}`;
+      window.open(whatsappUrl, '_blank');
+    }
+
+    (function initFromQuery() {
+      const params = new URLSearchParams(window.location.search);
+      const tParam = params.get('table');
+      if (tParam) {
+        document.getElementById('table-number-input').value = tParam;
+      }
+    })();
+
+    setCurrency('SAR');
+    setLanguage('am');
+  </script>
+</body>
+</html>
